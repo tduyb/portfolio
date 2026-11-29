@@ -1,0 +1,14 @@
+# /etc/systemd/system/glpi-agent-daily.timer
+# Chạy glpi-agent-daily.service lúc 14:00 mỗi ngày (theo timezone hệ thống — kiểm tra bằng timedatectl).
+# Persistent=true: nếu máy tắt đúng 14:00 thì chạy bù khi khởi động lại.
+
+[Unit]
+Description=Run GLPI Agent every day
+
+[Timer]
+OnCalendar=*-*-* 14:00:00
+Persistent=true
+Unit=glpi-agent-daily.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,12 @@
+# /etc/systemd/system/glpi-agent-daily.service
+# Đánh thức GLPI Agent (gửi SIGUSR1) để agent liên hệ GLPI Server và chạy các task được giao
+# (NetDiscovery / NetInventory). Dùng chung nội dung cho glpi-server và automation-node.
+
+[Unit]
+Description=Force GLPI Agent daily tasks
+After=network-online.target glpi-agent.service
+Requires=glpi-agent.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl kill --kill-whom=main --signal=USR1 glpi-agent.service
