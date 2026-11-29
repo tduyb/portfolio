@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1130" viewBox="0 0 1000 1130" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .t  { font-size: 15px; fill: #1f2328; font-weight: 600; }
+      .s  { font-size: 12.5px; fill: #3d4450; }
+      .m  { font-family: Consolas, Menlo, monospace; font-size: 12px; fill: #3d4450; }
+      .h  { font-size: 22px; fill: #1f2328; font-weight: 700; }
+      .sub{ font-size: 14px; fill: #57606a; }
+      .lbl{ font-size: 12px; fill: #57606a; font-weight: 600; }
+      .ln { stroke: #5b6472; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+    </style>
+  </defs>
+
+  <rect width="1000" height="1130" fill="#ffffff"/>
+
+  <text x="40" y="48" class="h">Daily e-document register for Finance (Accounts Receivable)</text>
+  <text x="40" y="74" class="sub">Power Automate · SharePoint REST · Excel Online · OneDrive — 74 actions, 15 conditions, 9 loops, 3 runs a day</text>
+
+  <!-- Trigger -->
+  <rect x="330" y="100" width="340" height="54" rx="10" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="500" y="123" class="t" text-anchor="middle">Recurrence — 08:00 · 13:00 · 17:50</text>
+  <text x="500" y="142" class="s" text-anchor="middle">same flow deployed 3× so the register stays current</text>
+  <path d="M500,154 V178" class="ln"/>
+
+  <!-- Step 1 -->
+  <rect x="110" y="182" width="780" height="78" rx="9" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="130" y="206" class="t">1 · Work out where this month’s documents live</text>
+  <text x="130" y="228" class="m">today (UTC+7) → yyMM · fiscal year = month ≥ 10 ? year + 1 : year</text>
+  <text x="130" y="248" class="m">…/BRAND-A/FY26_From Oct-25 to Sep-26/06 E-document/2611/</text>
+  <path d="M500,260 V282" class="ln"/>
+
+  <!-- Step 2 condition -->
+  <polygon points="500,286 690,322 500,358 310,322" fill="#fff8c5" stroke="#bf8700"/>
+  <text x="500" y="318" class="m" text-anchor="middle">Monthly_Edocument_yyMM.xlsx</text>
+  <text x="500" y="336" class="s" text-anchor="middle">exists? (SharePoint REST)</text>
+  <text x="130" y="327" class="t">2 · Monthly workbook</text>
+  <text x="694" y="314" class="lbl">no</text>
+  <path d="M690,322 H712" class="ln"/>
+  <rect x="716" y="294" width="174" height="56" rx="9" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="728" y="316" class="s">copy template from</text>
+  <text x="728" y="334" class="s">OneDrive → create file</text>
+  <path d="M500,358 V382" class="ln"/>
+
+  <!-- Step 3 -->
+  <rect x="110" y="386" width="780" height="78" rx="9" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="130" y="410" class="t">3 · Read what is already registered (4 tables in parallel)</text>
+  <g>
+    <rect x="130"  y="424" width="170" height="28" rx="6" fill="#ffffff" stroke="#0969da"/><text x="215" y="443" class="m" text-anchor="middle">tblMain</text>
+    <rect x="320"  y="424" width="170" height="28" rx="6" fill="#ffffff" stroke="#0969da"/><text x="405" y="443" class="m" text-anchor="middle">tblSR</text>
+    <rect x="510"  y="424" width="170" height="28" rx="6" fill="#ffffff" stroke="#0969da"/><text x="595" y="443" class="m" text-anchor="middle">tblDN</text>
+    <rect x="700"  y="424" width="170" height="28" rx="6" fill="#ffffff" stroke="#0969da"/><text x="785" y="443" class="m" text-anchor="middle">tblReceipt</text>
+  </g>
+  <path d="M500,464 V488" class="ln"/>
+
+  <!-- Step 4: scanners -->
+  <rect x="60" y="492" width="880" height="200" rx="14" fill="#fbfcfe" stroke="#8250df" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="80" y="518" class="lbl" fill="#8250df">4 · SEVEN DOCUMENT SCANNERS RUN IN PARALLEL</text>
+  <g>
+    <rect x="80"  y="532" width="200" height="66" rx="8" fill="#fbefff" stroke="#8250df"/>
+    <text x="92" y="554" class="t">CG &amp; SC contracts</text>
+    <text x="92" y="573" class="s">for each center folder</text>
+    <text x="92" y="590" class="s">→ for each file → tblMain</text>
+
+    <rect x="292" y="532" width="200" height="66" rx="8" fill="#fbefff" stroke="#8250df"/>
+    <text x="304" y="554" class="t">Contract amendments</text>
+    <text x="304" y="573" class="s">for each center folder</text>
+    <text x="304" y="590" class="s">→ for each file → tblMain</text>
+
+    <rect x="504" y="532" width="200" height="66" rx="8" fill="#fbefff" stroke="#8250df"/>
+    <text x="516" y="554" class="t">Registration forms</text>
+    <text x="516" y="573" class="s">for each file → tblMain</text>
+
+    <rect x="716" y="532" width="200" height="66" rx="8" fill="#fbefff" stroke="#8250df"/>
+    <text x="728" y="554" class="t">Termination notes</text>
+    <text x="728" y="573" class="s">for each file → tblMain</text>
+
+    <rect x="186" y="610" width="200" height="66" rx="8" fill="#fbefff" stroke="#8250df"/>
+    <text x="198" y="632" class="t">Suspension forms</text>
+    <text x="198" y="651" class="s">for each file → tblSR</text>
+
+    <rect x="398" y="610" width="200" height="66" rx="8" fill="#fbefff" stroke="#8250df"/>
+    <text x="410" y="632" class="t">Delivery notes</text>
+    <text x="410" y="651" class="s">for each file → tblDN</text>
+
+    <rect x="610" y="610" width="200" height="66" rx="8" fill="#fbefff" stroke="#8250df"/>
+    <text x="622" y="632" class="t">Receipts (.eml)</text>
+    <text x="622" y="651" class="s">for each file → tblReceipt</text>
+  </g>
+  <path d="M500,692 V716" class="ln"/>
+
+  <!-- Step 5 per-file pipeline -->
+  <rect x="60" y="720" width="880" height="290" rx="14" fill="#fbfcfe" stroke="#0969da" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="80" y="746" class="lbl" fill="#0969da">5 · INSIDE EVERY SCANNER — PER FILE</text>
+
+  <rect x="110" y="760" width="250" height="56" rx="9" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="124" y="782" class="t">List files</text>
+  <text x="124" y="801" class="m">_api/web/GetFolderBy…/Files</text>
+  <path d="M360,788 H400" class="ln"/>
+
+  <polygon points="520,760 640,788 520,816 400,788" fill="#fff8c5" stroke="#bf8700"/>
+  <text x="520" y="785" class="s" text-anchor="middle">.pdf (or .eml</text>
+  <text x="520" y="800" class="s" text-anchor="middle">for receipts)?</text>
+  <path d="M640,788 H680" class="ln"/>
+
+  <rect x="684" y="760" width="206" height="56" rx="9" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="698" y="782" class="t">Clean the name</text>
+  <text x="698" y="801" class="s">keep first 5 “_” parts</text>
+  <path d="M787,816 V846" class="ln"/>
+
+  <polygon points="787,850 897,880 787,910 677,880" fill="#fff8c5" stroke="#bf8700"/>
+  <text x="787" y="877" class="s" text-anchor="middle">already in</text>
+  <text x="787" y="892" class="s" text-anchor="middle">the table?</text>
+  <text x="662" y="872" class="lbl" text-anchor="end">no</text>
+  <path d="M677,880 H600" class="ln"/>
+
+  <rect x="110" y="850" width="486" height="72" rx="9" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="124" y="873" class="t">Add a row (built with setProperty)</text>
+  <text x="124" y="893" class="m">Name · Center · Deal ID · Effective Date · Check eDocument</text>
+  <text x="124" y="911" class="m">receipts: File name · Center · Receipt Date · Receipt No</text>
+
+  <text x="787" y="934" class="lbl" text-anchor="middle">yes → skip (idempotent)</text>
+
+  <text x="110" y="962" class="s">Fields are parsed from the file-naming standard  &lt;Type&gt;_&lt;Center&gt;_&lt;DealID&gt;_&lt;yyyy-MM-dd&gt;_…</text>
+  <text x="110" y="984" class="s">so the same run can repeat 3× a day without creating duplicates.</text>
+  <path d="M500,1010 V1036" class="ln"/>
+
+  <!-- Output -->
+  <rect x="270" y="1040" width="460" height="56" rx="10" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="500" y="1063" class="t" text-anchor="middle">One register per month, ready for Finance</text>
+  <text x="500" y="1082" class="s" text-anchor="middle">accountants tick “Check eDocument” instead of browsing folders</text>
+
+  <!-- legend -->
+  <g transform="translate(60,1108)">
+    <rect width="14" height="14" rx="3" fill="#ddf4ff" stroke="#0969da"/><text x="20" y="12" class="s">action / REST call</text>
+    <rect x="170" width="14" height="14" rx="3" fill="#fbefff" stroke="#8250df"/><text x="190" y="12" class="s">loop</text>
+    <rect x="260" width="14" height="14" rx="3" fill="#fff8c5" stroke="#bf8700"/><text x="280" y="12" class="s">condition</text>
+    <rect x="370" width="14" height="14" rx="3" fill="#e6f4ea" stroke="#2e7d32"/><text x="390" y="12" class="s">trigger / output</text>
+  </g>
+</svg>

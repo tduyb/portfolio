@@ -12,6 +12,29 @@ What I did:
 - Moved ownership of 11 flows to a **service account**, and wrote a **cutover checklist** (order to disable/enable, publish order for 13 workflows, tests, rollback).
 - Implemented a business change of the approval order on the company n8n instance and verified the published versions.
 
+## Two flows in detail
+
+### Quarterly policy reminder with self-managing Teams tags
+HR has to remind every employee of all four business units about the group whistleblowing policy each quarter. A plain channel post only notifies people who follow the channel. Mentioning a tag notifies every member of the tag, but maintaining tags by hand goes out of date as staff join and leave.
+
+![Policy reminder flow](diagrams/policy-reminder-teams-tags.svg)
+
+- Runs every 3 months. Four identical branches, one per business-unit team, run in parallel. The flow has **149 actions and 24 loops**.
+- Works out how many tags the team needs (`ceil(members / 200)`) and creates the missing `All{n}` tags through **Microsoft Graph** in a do-until loop. A 10-second delay between calls keeps it under the throttling limit.
+- Compares team members against current tag members with a *Filter array* and adds every untagged user to the first tag that still has space. New starters are picked up automatically each quarter.
+- Builds the `<at>` mention markup and the `mentions[]` array, then posts a **high-importance channel message** that mentions every tag. When all four branches succeed, it emails the same reminder to the all-staff distribution lists.
+- *Review finding:* the Graph calls authenticate with an app-registration **client secret stored inline** in the HTTP actions, so anyone who can view or export the flow can read it. The fix: rotate the secret and move authentication to Azure Key Vault or a certificate, with secure inputs/outputs turned on.
+
+### Daily e-document register for Finance
+Finance needs one checklist per month of every e-document that lands in SharePoint: student contracts, amendments, registration, termination and suspension forms, delivery notes and receipts. With the checklist, they can verify each document without browsing dozens of center folders.
+
+![E-document register flow](diagrams/e-document-register.svg)
+
+- Runs 3 times a day. Works out the **fiscal year (Oct–Sep)** and the `yyMM` folder. The first run of a new month creates `Monthly_Edocument_yyMM.xlsx` from a template.
+- Seven scanners run in parallel. Each lists files through the **SharePoint REST API**: per-center subfolders for contracts and amendments, flat folders for the other types.
+- Each file name is checked against the rows already in the target Excel table, so the flow is **idempotent** and repeated runs never create duplicates. New rows are built with nested `setProperty()`. Center, deal ID and effective date are parsed from the document naming standard.
+- **74 actions, 15 conditions, 9 loops.**
+
 ## Other flows
 | Area | Flow | Notes |
 |---|---|---|
