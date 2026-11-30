@@ -32,6 +32,13 @@ Career direction: **System Administration → DevOps / Cloud**.
 - **Automation:** n8n, Microsoft Graph, ClickUp API
 - **Telephony:** 3CX (IVR, queues, ring groups, SIP/DID routing)
 
+## Certifications
+
+- [Mastering Microsoft Power Apps 2026: From Zero to Hero](https://ude.my/UC-4fe7609f-007a-41ba-9d6d-2ab682bd2ad3) — Udemy, Nov 2026 (21.5 h)
+- Mastering Microsoft Power Automate — Udemy, 2026
+- Technical Support Fundamentals — Google, 2025
+- CCNA Routing & Switching (training course) — VnPro, 2019
+
 ## Contact
 
 Open an issue on this repo or reach me via the contact details on my CV.
